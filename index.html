@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Yanela ❤️</title>
+
+<style>
+
+/* 🌹 Fondo rosas + oscuro elegante */
+
+body{
+margin:0;
+font-family:'Segoe UI', cursive;
+overflow:hidden;
+background:
+linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.85)),
+url("https://i.imgur.com/zYIlgBl.jpg");
+background-size:cover;
+background-attachment:fixed;
+color:white;
+text-align:center;
+}
+
+/* ⭐ Estrellas */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:mover 80s linear infinite;
+z-index:-2;
+}
+
+@keyframes mover{
+from{background-position:0 0;}
+to{background-position:1000px 1000px;}
+}
+
+/* 💖 Corazones flotando */
+
+.corazon{
+position:fixed;
+font-size:20px;
+animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(100vh); opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* CONTENEDOR */
+
+.container{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+#frase{
+max-width:700px;
+font-size:20px;
+line-height:1.6;
+}
+
+/* BOTONES */
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.2);}
+
+.si{background:#ff4d6d;color:white;}
+.no{background:white;color:#ff4d6d;position:relative;}
+
+/* 📖 TRIPTICO */
+
+.triptico{
+display:none;
+height:100vh;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.panel-container{
+display:flex;
+}
+
+/* 🌸 HOJAS */
+
+.panel{
+width:280px;
+height:430px;
+background:rgba(255,255,255,0.92);
+color:#5a3d2b;
+margin:12px;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,0,120,0.4);
+display:flex;
+flex-direction:column;
+justify-content:center;
+font-size:17px;
+line-height:1.6;
+
+/* Animación hoja */
+animation:hoja 5s ease-in-out infinite alternate;
+transition:0.4s;
+}
+
+/* Hover hoja */
+
+.panel:hover{
+transform:scale(1.05) rotate(1deg);
+box-shadow:0 0 50px pink;
+}
+
+/* Movimiento suave */
+
+@keyframes hoja{
+from{transform:translateY(0);}
+to{transform:translateY(-15px);}
+}
+
+/* 💛 FIRMA */
+
+.firma{
+margin-top:30px;
+font-size:30px;
+font-weight:bold;
+color:#ffd166;
+animation:latido 1.5s infinite;
+}
+
+@keyframes latido{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- PORTADA -->
+
+<div class="container" id="portada">
+
+<h1>Hola mi Yane ❤️</h1>
+
+<p id="frase"></p>
+
+<h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+<button class="si" onclick="mostrarTriptico()">Sí 💖</button>
+<button class="no" onmouseover="moverNo()">No 😅</button>
+
+</div>
+
+<!-- TRIPTICO -->
+
+<div class="triptico" id="triptico">
+
+<div class="panel-container">
+<div class="panel" id="p1"></div>
+<div class="panel" id="p2"></div>
+<div class="panel" id="p3"></div>
+</div>
+
+<div class="firma" id="firma" style="display:none;">
+Att: Tu Goldito 💛✨💖
+</div>
+
+</div>
+
+<script>
+
+/* 💖 TEXTO PORTADA */
+
+const portadaTexto = `Con el pasar del tiempo empecé a apreciarte, a quererte y a valorar cada momento que compartimos. Quiero que sepas que siempre podrás contar conmigo, sin importar las circunstancias o la distancia, porque de alguna manera siempre estaré para ti. Me gusta la forma en que eres, cómo haces que los momentos sean especiales sin siquiera intentarlo. Poco a poco te has vuelto alguien muy importante para mí, y me encanta la idea de seguir conociéndote, compartir risas, sueños y momentos que se queden grabados en el corazón. No prometo ser perfecto, pero sí prometo ser sincero, cuidarte, apoyarte y estar cuando me necesites.`
+
+let i=0;
+
+function escribirPortada(){
+if(i < portadaTexto.length){
+document.getElementById("frase").innerHTML += portadaTexto.charAt(i);
+i++;
+setTimeout(escribirPortada,30);
+}
+}
+escribirPortada();
+
+/* BOTON NO ESCAPA */
+
+function moverNo(){
+let btn=document.querySelector(".no");
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+
+/* TEXTOS TRIPTICO */
+
+const texto1 = `Desde que comenzamos a compartir momentos, descubrí que tu presencia tiene algo especial que transmite tranquilidad y alegría. Me gusta cómo podemos hablar de cualquier cosa y sentir que el tiempo pasa sin darnos cuenta. Cada recuerdo contigo se convierte en algo que guardo con mucho cariño. 💫💛`
+
+const texto2 = `Admiro la forma en que eres, tu manera de ver las cosas y cómo haces que los momentos simples se vuelvan significativos. Me encanta compartir risas contigo, escuchar tus ideas y ver la forma en que iluminas cualquier lugar con tu esencia. 🌸✨`
+
+const texto3 = `Quiero seguir creando recuerdos contigo, seguir aprendiendo de ti y construir momentos que nos hagan sonreír cuando los recordemos. Me encanta la idea de que podamos seguir compartiendo experiencias, sueños y metas que nos acerquen cada día más. 💖🌟`
+
+/* MOSTRAR TRIPTICO */
+
+function mostrarTriptico(){
+
+document.getElementById("portada").style.display="none";
+document.getElementById("triptico").style.display="flex";
+
+escribirPanel("p1", texto1, 35);
+setTimeout(()=>escribirPanel("p2", texto2, 35),2500);
+setTimeout(()=>escribirPanel("p3", texto3, 35),5000);
+
+setTimeout(()=>{
+document.getElementById("firma").style.display="block";
+},8500);
+}
+
+/* ESCRITURA */
+
+function escribirPanel(id,texto,vel){
+
+let cont=document.getElementById(id);
+let index=0;
+
+function escribir(){
+if(index < texto.length){
+cont.innerHTML += texto.charAt(index);
+index++;
+setTimeout(escribir,vel);
+}
+}
+escribir();
+
+}
+
+/* 💖 Corazones flotantes */
+
+setInterval(()=>{
+let corazon=document.createElement("div");
+corazon.className="corazon";
+corazon.innerHTML="💖";
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(corazon);
+setTimeout(()=>corazon.remove(),6000);
+},500);
+
+</script>
+
+</body>
+</html>
